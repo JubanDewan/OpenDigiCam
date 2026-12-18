@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="Diagram arsitektur OpenDigiCam: Android Jetpack Compose, UniFFI Bridge, Pipeline Rust Core, dan SQLite WAL">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17181A"/>
+      <stop offset="100%" stop-color="#111214"/>
+    </linearGradient>
+    <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6F747C"/>
+      <stop offset="50%" stop-color="#A5AAB2"/>
+      <stop offset="100%" stop-color="#6F747C"/>
+    </linearGradient>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#FF8C1A"/>
+    </marker>
+    <marker id="arrowSilver" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9AA0A8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7CFF6B"/>
+    </marker>
+  </defs>
+
+  <!-- Outer hardware frame -->
+  <rect x="0" y="0" width="1200" height="660" rx="14" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="1168" height="628" rx="10" fill="none" stroke="#35383E" stroke-width="1.5"/>
+  <rect x="16" y="16" width="1168" height="6" rx="3" fill="url(#railGrad)"/>
+
+  <!-- Header -->
+  <circle cx="44" cy="54" r="5" fill="#FF8C1A"/>
+  <text x="60" y="60" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="700" fill="#F1F3F5">OpenDigiCam Architecture</text>
+  <text x="348" y="59" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" fill="#9AA0A8">ANDROID (KOTLIN)  +  UNIFFI  +  RUST CORE  +  SQLITE WAL</text>
+
+  <!-- LCD Offline indicator top right -->
+  <rect x="976" y="37" width="184" height="32" rx="5" fill="#1E2820" stroke="#4F6B54" stroke-width="1.2"/>
+  <text x="1068" y="58" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#7CFF6B">100% OFFLINE · NO NET</text>
+
+  <!-- LAYER 1: ANDROID APP -->
+  <rect x="40" y="92" width="1120" height="122" rx="10" fill="#1F2125" stroke="#42464E" stroke-width="1.5"/>
+  <text x="60" y="118" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#FF8C1A">ANDROID APP LAYER  (android-app / Kotlin + Jetpack Compose)</text>
+
+  <!-- Android cards -->
+  <rect x="60" y="132" width="245" height="64" rx="7" fill="#272A30" stroke="#4D525C" stroke-width="1.2"/>
+  <text x="76" y="158" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F1F3F5">Jetpack Compose UI</text>
+  <text x="76" y="179" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#A5AAB2">Camera, EffectSheet, Editor, Preset</text>
+
+  <rect x="330" y="132" width="250" height="64" rx="7" fill="#272A30" stroke="#4D525C" stroke-width="1.2"/>
+  <text x="346" y="158" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F1F3F5">CameraX 1.4.1</text>
+  <text x="346" y="179" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#A5AAB2">RGBA Preview + ImageCapture</text>
+
+  <rect x="605" y="132" width="260" height="64" rx="7" fill="#272A30" stroke="#4D525C" stroke-width="1.2"/>
+  <text x="621" y="158" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F1F3F5">RetroVideoRecorder</text>
+  <text x="621" y="179" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#A5AAB2">MediaCodec H.264/AAC + MediaMuxer</text>
+
+  <rect x="890" y="132" width="250" height="64" rx="7" fill="#272A30" stroke="#4D525C" stroke-width="1.2"/>
+  <text x="906" y="158" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F1F3F5">MediaStoreSaver</text>
+  <text x="906" y="179" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#A5AAB2">Pictures/ &amp; Movies/OpenDigiCam</text>
+
+  <!-- Connector Android -> UniFFI -->
+  <line x1="600" y1="214" x2="600" y2="246" stroke="#FF8C1A" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- LAYER 2: UNIFFI BRIDGE -->
+  <rect x="190" y="250" width="820" height="54" rx="8" fill="#241E17" stroke="#FF8C1A" stroke-width="1.5"/>
+  <text x="600" y="274" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFB35C">UniFFI 0.28.3 Bridge  (libopendigicam_core.so · arm64-v8a / armeabi-v7a)</text>
+  <text x="600" y="294" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#D5B895">Sync fast-path (live viewfinder &amp; video)  ·  Async Tokio (photo &amp; gallery export)  ·  Panic guard</text>
+
+  <!-- Connector UniFFI -> Rust Core -->
+  <line x1="600" y1="304" x2="600" y2="336" stroke="#FF8C1A" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- LAYER 3: RUST CORE -->
+  <rect x="40" y="340" width="1120" height="280" rx="10" fill="#1B1D21" stroke="#42464E" stroke-width="1.5"/>
+  <text x="60" y="366" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#7CFF6B">RUST CORE WORKSPACE  (rust-core / opendigicam-domain · features · storage · ffi)</text>
+
+  <!-- Pipeline container -->
+  <rect x="60" y="382" width="1080" height="128" rx="8" fill="#15171A" stroke="#363A42" stroke-width="1.2"/>
+  <text x="76" y="404" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#D0D4DC">WYSIWYG PIXEL PIPELINE (PipelineExecutor: deterministic stage order)</text>
+
+  <!-- Stage boxes (7 boxes across 1048px) -->
+  <!-- 0: Prep -->
+  <rect x="76" y="420" width="132" height="72" rx="6" fill="#23262C" stroke="#626874" stroke-width="1.2"/>
+  <text x="142" y="440" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#9AA0A8">PREP</text>
+  <text x="142" y="459" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#F1F3F5">Resolution</text>
+  <text x="142" y="478" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#A5AAB2">Rotate · Crop · Scale</text>
+
+  <line x1="208" y1="456" x2="225" y2="456" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrowSilver)"/>
+
+  <!-- 1: 100 ColorGrade -->
+  <rect x="228" y="420" width="132" height="72" rx="6" fill="#23262C" stroke="#626874" stroke-width="1.2"/>
+  <text x="294" y="440" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#FF8C1A">ORDER 100</text>
+  <text x="294" y="459" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#F1F3F5">ColorGrade</text>
+  <text x="294" y="478" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#A5AAB2">EV · WB · Sat · Con</text>
+
+  <line x1="360" y1="456" x2="377" y2="456" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrowSilver)"/>
+
+  <!-- 2: 150 Lut3D -->
+  <rect x="380" y="420" width="132" height="72" rx="6" fill="#1D2620" stroke="#537A5A" stroke-width="1.2"/>
+  <text x="446" y="440" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#7CFF6B">ORDER 150 · EXT</text>
+  <text x="446" y="459" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#F1F3F5">3D LUT .cube</text>
+  <text x="446" y="478" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#A7C4AC">Trilinear 2..65</text>
+
+  <line x1="512" y1="456" x2="529" y2="456" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrowSilver)"/>
+
+  <!-- 3: 200 Optical -->
+  <rect x="532" y="420" width="132" height="72" rx="6" fill="#23262C" stroke="#626874" stroke-width="1.2"/>
+  <text x="598" y="440" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#FF8C1A">ORDER 200</text>
+  <text x="598" y="459" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#F1F3F5">Optical</text>
+  <text x="598" y="478" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#A5AAB2">Bloom · CA · Vignette</text>
+
+  <line x1="664" y1="456" x2="681" y2="456" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrowSilver)"/>
+
+  <!-- 4: 300 SensorRetro -->
+  <rect x="684" y="420" width="132" height="72" rx="6" fill="#23262C" stroke="#626874" stroke-width="1.2"/>
+  <text x="750" y="440" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#FF8C1A">ORDER 300</text>
+  <text x="750" y="459" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#F1F3F5">SensorRetro</text>
+  <text x="750" y="478" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#A5AAB2">Grain · Bayer · Smear</text>
+
+  <line x1="816" y1="456" x2="833" y2="456" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrowSilver)"/>
+
+  <!-- 5: 340 Halftone/CRT -->
+  <rect x="836" y="420" width="132" height="72" rx="6" fill="#1D2620" stroke="#537A5A" stroke-width="1.2"/>
+  <text x="902" y="440" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#7CFF6B">ORDER 340 · EXT</text>
+  <text x="902" y="459" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#F1F3F5">Halftone / CRT</text>
+  <text x="902" y="478" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#A7C4AC">Dot · Scanline · Mask</text>
+
+  <line x1="968" y1="456" x2="985" y2="456" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrowSilver)"/>
+
+  <!-- 6: 400 DateStamp -->
+  <rect x="988" y="420" width="136" height="72" rx="6" fill="#23262C" stroke="#626874" stroke-width="1.2"/>
+  <text x="1056" y="440" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#FF8C1A">ORDER 400</text>
+  <text x="1056" y="459" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#F1F3F5">DateStamp</text>
+  <text x="1056" y="478" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#A5AAB2">5x7 Pixel Font + JPEG</text>
+
+  <!-- Bottom row inside Rust Core: FeatureRegistry, VideoSessionManager, SQLite WAL -->
+  <rect x="60" y="528" width="335" height="72" rx="7" fill="#23262C" stroke="#4D525C" stroke-width="1.2"/>
+  <text x="78" y="553" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F1F3F5">FeatureRegistry &amp; Extension Point</text>
+  <text x="78" y="575" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#A5AAB2">10 modular crates · Cargo feature flags</text>
+
+  <rect x="420" y="528" width="320" height="72" rx="7" fill="#23262C" stroke="#4D525C" stroke-width="1.2"/>
+  <text x="438" y="553" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F1F3F5">VideoSessionManager</text>
+  <text x="438" y="575" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#A5AAB2">FPS pacing (4..60) · H.264 even dims</text>
+
+  <rect x="765" y="528" width="375" height="72" rx="7" fill="#1D2620" stroke="#537A5A" stroke-width="1.2"/>
+  <text x="783" y="553" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F1F3F5">SQLite WAL Local Storage (rusqlite)</text>
+  <text x="783" y="575" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#A7C4AC">presets · app_settings · capture_history · extension_state</text>
+
+  <!-- Subtle connector arrows from storage to pipeline -->
+  <line x1="952" y1="528" x2="952" y2="512" stroke="#7CFF6B" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+</svg>

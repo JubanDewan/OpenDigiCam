@@ -1,3 +1,5 @@
+![Banner OpenDigiCam: aplikasi kamera digital retro untuk Android berbasis Rust Core](docs/assets/banner.jpg)
+
 # OpenDigiCam
 
 Aplikasi kamera digital retro dan lo-fi untuk Android yang dibangun secara *clean-room* menggunakan Rust Core, UniFFI, dan Kotlin (Jetpack Compose). OpenDigiCam berjalan sepenuhnya offline tanpa izin `INTERNET`, tanpa iklan, tanpa paywall, dan tanpa pelacak.
@@ -22,6 +24,8 @@ Semua tampilan live viewfinder, tangkapan foto, editor galeri, dan perekaman vid
 - Pilihan aspek rasio (`4:3`, `1:1`, `16:9`) dengan orientasi potret/lanskap tetap terjaga, serta tiga filter downscale (`Nearest`, `Bilinear`, `Lanczos`).
 - Kontrol kamera langsung di HUD: flash (`OFF`, `AUTO`, `ON`, `TORCH`), timer (`0`, `3`, `5`, `10` detik), grid komposisi (`OFF`, `3x3`, `Golden Ratio`), suara shutter, kamera depan/belakang, pinch-to-zoom, serta slider Zoom dan EV.
 
+![Perbandingan resolusi kustom dan filter downscale Nearest, Bilinear, dan Lanczos dengan pembesaran 4x](docs/assets/resolution_downscale.jpg)
+
 ### 15 slider efek retro di Rust
 Seluruh pengolahan warna, optik, dan sensor dapat diatur secara real-time di viewfinder maupun editor galeri:
 
@@ -30,6 +34,8 @@ Seluruh pengolahan warna, optik, dan sensor dapat diatur secara real-time di vie
 | Warna dan kontras (`ColorGradeStage`) | Exposure (`-2.0..+2.0 EV`), Contrast (`0.2..2.0x`), Saturation (`0..200%`), Warmth (`-1.0..+1.0`), Tint (`-1.0..+1.0`) |
 | Optik lensa (`OpticalStage`) | Softness/Sharpen (`-1.0..+1.0`), Bloom/Halation (`0..100%`), Chromatic Aberration (`0..8 px`), Vignette (`0..100%`) |
 | Sensor dan kompresi (`SensorRetroStage` + JPEG) | ISO Grain (`0..100%`), Grain Size (`1.0..4.0x`), Color Quantization (`OFF` atau `2..64` level), Bayer 4x4 Ordered Dither (`0..100%`), CCD Vertical Smear (`0..100%`), JPEG Quality (`10..100%`) |
+
+![Demonstrasi efek individual Rust Core: Warmth dan Bloom, Chromatic Aberration, CCD Smear, Bayer 4x4 Dither, ISO Grain, kompresi JPEG Q12, dan 3D LUT](docs/assets/effects_breakdown.jpg)
 
 ### Editor foto galeri
 Pengguna dapat mengimpor foto dari galeri Android (termasuk koreksi orientasi EXIF), mengeditnya memakai resolusi, preset, slider efek, ekstensi, dan stempel tanggal yang sama dengan kamera, lalu menyimpannya sebagai salinan baru di `Pictures/OpenDigiCam/ODC_EDIT_*.jpg` tanpa menimpa foto asli.
@@ -40,6 +46,8 @@ Merekam video `.mp4` dengan resolusi rendah (dimensi genap `128..=1920 px`, pres
 ### Date/time stamp orisinal
 Renderer font bitmap 5x7 ditulis langsung di Rust (`pixel_font.rs`) tanpa aset font pihak ketiga. Mendukung 4 format tanggal (`'26 12 13`, `2026.12.13`, `13/12/2026 21:16`, `2026-12-13`), teks kustom hingga 32 karakter, 4 sudut penempatan, 6 pilihan warna LED/fosfor, dan slider skala (`0.5..2.5`).
 
+![Galeri stempel tanggal dan teks kustom font bitmap 5x7 pada 4 sudut dengan warna LED berbeda](docs/assets/datestamp_gallery.jpg)
+
 ### Ekstensi filter modular
 
 #### Halftone dan CRT Scanline (`ext_halftone_crt`)
@@ -48,12 +56,20 @@ Dua filter tambahan dengan sakelar ON/OFF terpisah. Filter Halftone menghasilkan
 #### Impor 3D LUT `.cube` (`ext_lut3d`)
 Parser dan interpolator trilinear 3D LUT standar Adobe `.cube` (`LUT_3D_SIZE` `2..=65`, mendukung `TITLE`, `DOMAIN_MIN`, dan `DOMAIN_MAX`) yang berjalan murni di Rust. Pengguna dapat mengimpor file `.cube` dari penyimpanan lokal, menyalakan atau mematikan LUT secara instan, mengatur slider kekuatan, dan menyimpannya secara persisten di SQLite.
 
+![Perbandingan ekstensi modular OpenDigiCam: Halftone dot-screen, CRT scanline dan mask, 3D LUT .cube, serta gabungan seluruhnya](docs/assets/extensions_showcase.jpg)
+
 ### Riwayat lokal dan inspeksi core
 Foto dan video yang dihasilkan tercatat di SQLite (`capture_history`) agar dapat dibuka atau dibagikan ulang dari layar Riwayat. Dialog informasi di layar Kamera menampilkan versi Rust Core, versi SQLite, status offline, dan daftar modul fitur yang aktif.
 
 ---
 
 ## Preset Bawaan
+
+![Perbandingan hasil 6 preset bawaan OpenDigiCam dan ekstensi Halftone/CRT yang dirender langsung oleh Rust Core](docs/assets/preset_showcase.jpg)
+
+![Perbandingan preset OpenDigiCam pada skenario malam: bloom, halation, dan CCD vertical smear](docs/assets/night_showcase.jpg)
+
+*Seluruh sampel di atas diproses langsung oleh `PipelineExecutor` Rust Core `OpenDigiCam` (termasuk kompresi JPEG sesuai preset dan font stempel 5x7 bawaan).*
 
 OpenDigiCam menyertakan 6 preset kamera bawaan yang diproteksi dari penghapusan. Mengubah dan menyimpan preset bawaan otomatis membuat salinan preset kustom baru di SQLite. Preset kustom dapat diduplikasi, dihapus, diekspor, dan diimpor menggunakan format JSON portabel (`schema_version = 1`).
 
@@ -71,6 +87,8 @@ OpenDigiCam menyertakan 6 preset kamera bawaan yang diproteksi dari penghapusan.
 ## Arsitektur dan Pipeline
 
 Lapisan UI Android (Jetpack Compose + CameraX) hanya menangani kamera, penyimpanan `MediaStore`, dan encoding `MediaCodec`. Seluruh logika pemrosesan gambar, manajemen preset, validasi parameter, dan penyimpanan SQLite berada di workspace Rust dan diekspos ke Kotlin melalui UniFFI (`libopendigicam_core.so`).
+
+![Diagram arsitektur OpenDigiCam: Android Jetpack Compose, UniFFI, pipeline Rust Core, dan SQLite WAL](docs/assets/architecture.svg)
 
 Setiap frame melewati urutan tahap deterministik berikut di `PipelineExecutor`:
 
@@ -109,7 +127,16 @@ OpenDigiCam/
 │   ├── build_apk.ps1             # Skrip build otomatis untuk Windows PowerShell
 │   └── build_apk.sh              # Skrip build otomatis untuk Linux/macOS
 └── docs/
-    └── FEATURE_CATALOG.md        # Katalog fitur rinci dan checklist uji manual
+    ├── assets/
+    │   ├── architecture.svg          # Diagram arsitektur dan pipeline Rust Core
+    │   ├── banner.jpg                # Banner header repositori
+    │   ├── datestamp_gallery.jpg     # Sampel 4 format dan sudut stempel bitmap 5x7
+    │   ├── effects_breakdown.jpg     # Demonstrasi efek Rust individual dan 3D LUT
+    │   ├── extensions_showcase.jpg   # Sampel ekstensi Halftone, CRT Scanline, dan 3D LUT
+    │   ├── night_showcase.jpg        # Perbandingan preset pada skenario malam
+    │   ├── preset_showcase.jpg       # Perbandingan 6 preset bawaan pada skenario siang
+    │   └── resolution_downscale.jpg  # Perbandingan Nearest, Bilinear, dan Lanczos (zoom 4x)
+    └── FEATURE_CATALOG.md            # Katalog fitur rinci dan checklist uji manual
 ```
 
 ---
