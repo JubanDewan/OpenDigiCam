@@ -1,0 +1,40 @@
+[package]
+name = "opendigicam-features"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = [
+    "resolution",
+    "effect_color_grade",
+    "effect_optical",
+    "effect_sensor_retro",
+    "date_stamp",
+    "presets",
+    "gallery_editor",
+    "video_retro",
+    "ext_halftone_crt",
+    "ext_lut3d",
+]
+resolution = []
+effect_color_grade = []
+effect_optical = []
+effect_sensor_retro = []
+date_stamp = []
+presets = []
+gallery_editor = ["resolution"]
+video_retro = ["resolution"]
+ext_halftone_crt = []
+ext_lut3d = []
+parallel = ["dep:rayon"]
+
+[dependencies]
+chrono.workspace = true
+image.workspace = true
+opendigicam-domain.workspace = true
+rayon = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true

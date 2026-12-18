@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/domain",
+    "crates/features",
+    "crates/storage",
+    "crates/ffi",
+    "crates/uniffi-bindgen",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+opendigicam-domain = { path = "crates/domain" }
+opendigicam-features = { path = "crates/features" }
+opendigicam-storage = { path = "crates/storage" }
+
+# Core dependencies (semua gratis & bebas layanan berbayar)
+chrono = { version = "0.4.39", default-features = false, features = ["clock", "std", "serde"] }
+image = { version = "0.25.5", default-features = false, features = ["jpeg", "png", "webp"] }
+log = "0.4.22"
+rayon = "1.10.0"
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+serde = { version = "1.0.217", features = ["derive"] }
+serde_json = "1.0.135"
+thiserror = "2.0.11"
+tokio = { version = "1.42.0", features = ["rt-multi-thread", "sync", "time"] }
+uniffi = { version = "0.28.3", features = ["tokio"] }
+uuid = { version = "1.11.0", features = ["v4", "serde"] }
+
+# Android-only native logger
+android_logger = "0.14.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "none"
+panic = "unwind"
+
+[profile.dev]
+opt-level = 1

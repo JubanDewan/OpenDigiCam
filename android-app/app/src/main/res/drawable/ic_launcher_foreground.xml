@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bodi lensa digicam retro orisinal -->
+    <path
+        android:fillColor="#FF353B45"
+        android:pathData="M54,28a26,26 0 1,0 0,52a26,26 0 1,0 0,-52z" />
+    <path
+        android:fillColor="#FF14161A"
+        android:pathData="M54,34a20,20 0 1,0 0,40a20,20 0 1,0 0,-40z" />
+    <path
+        android:fillColor="#FF243447"
+        android:pathData="M54,41a13,13 0 1,0 0,26a13,13 0 1,0 0,-26z" />
+    <path
+        android:fillColor="#FF0D1117"
+        android:pathData="M54,47a7,7 0 1,0 0,14a7,7 0 1,0 0,-14z" />
+    <!-- Refleksi optik -->
+    <path
+        android:fillColor="#B3FFF1D6"
+        android:pathData="M48,45a3.2,3.2 0 1,0 0,6.4a3.2,3.2 0 1,0 0,-6.4z" />
+    <!-- Indikator LED oranye ala kamera digital awal 2000-an -->
+    <path
+        android:fillColor="#FFFF8C1A"
+        android:pathData="M78,30a3.5,3.5 0 1,0 0,7a3.5,3.5 0 1,0 0,-7z" />
+</vector>

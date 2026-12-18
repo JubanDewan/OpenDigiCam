@@ -1,0 +1,33 @@
+[package]
+name = "opendigicam-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "opendigicam_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["all-features"]
+all-features = ["opendigicam-features/default"]
+parallel = ["opendigicam-features/parallel"]
+
+[dependencies]
+chrono.workspace = true
+log.workspace = true
+opendigicam-domain.workspace = true
+opendigicam-features.workspace = true
+opendigicam-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+uniffi.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.42.0", features = ["macros", "rt-multi-thread"] }

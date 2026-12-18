@@ -1,0 +1,23 @@
+# Rust
+rust-core/target/
+rust-core/Cargo.lock
+
+# Android & Gradle
+android-app/.gradle/
+android-app/.kotlin/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/app/src/main/jniLibs/**/*.so
+android-app/app/src/main/java/uniffi/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
